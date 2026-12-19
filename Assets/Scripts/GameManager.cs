@@ -2,14 +2,21 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    // Πόσες φορές έχει πατηθεί το κουμπί
+    // Το UIManager (το συνδέουμε από τον Inspector)
+    [SerializeField] private UIManager uiManager;
+
     int score = 0;
 
+    void Start()
+    {
+        // Δείχνουμε από την αρχή "Score: 0"
+        uiManager.UpdateScore(score);
+    }
+
     // Καλείται από το OnClick του Button
-    // (πρέπει να είναι public, αλλιώς δεν φαίνεται στον Inspector!)
     public void AddScore()
     {
         score++;
-        Debug.Log("Score: " + score);
+        uiManager.UpdateScore(score);
     }
 }
